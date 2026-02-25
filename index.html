@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 7 — Word Power</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;0,900;1,600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #B45309;
+  --primary-d: #92400E;
+  --primary-l: #FDE68A;
+  --primary-p: rgba(180,83,9,0.08);
+  --accent: #1C1917;
+  --accent-l: #44403C;
+  --bg: #FFFBEB;
+  --surface: #FFFFFF;
+  --surface2: #FEF3C7;
+  --border: #FDE68A;
+  --text: #1C1917;
+  --text-2: #57534E;
+  --text-3: #A8A29E;
+  --correct-bg:#D1FAE5;--correct-b:#10B981;--correct-t:#065F46;
+  --wrong-bg:#FFE4E6;--wrong-b:#F43F5E;--wrong-t:#9F1239;
+  --r:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);font-size:16px;line-height:1.65;}
+
+/* HEADER */
+header{background:linear-gradient(135deg,#78350F 0%,#92400E 40%,#B45309 100%);position:relative;overflow:hidden;padding:44px 24px 38px;text-align:center;}
+header::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 80% at 85% 15%,rgba(253,230,138,0.20) 0%,transparent 55%),radial-gradient(ellipse 45% 55% at 10% 85%,rgba(253,230,138,0.12) 0%,transparent 50%);}
+header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,#FDE68A,#F59E0B,transparent);}
+.hi{position:relative;z-index:1;max-width:820px;margin:0 auto;}
+.lesson-badge{display:inline-block;background:rgba(253,230,138,0.2);border:1px solid rgba(253,230,138,0.5);color:#FDE68A;font-size:0.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:14px;}
+header h1{font-family:'Fraunces',serif;font-size:clamp(1.7rem,5vw,2.8rem);color:#fff;line-height:1.15;margin-bottom:8px;}
+header h1 span{color:#FDE68A;}
+.hchips{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px;}
+.hchip{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.85);font-size:0.78rem;padding:5px 13px;border-radius:20px;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:2px solid var(--primary-l);box-shadow:0 2px 14px rgba(180,83,9,0.08);}
+.nav-inner{display:flex;overflow-x:auto;scrollbar-width:none;max-width:960px;margin:0 auto;}
+.nav-inner::-webkit-scrollbar{display:none;}
+.tab-btn{flex-shrink:0;padding:13px 14px;border:none;background:transparent;font-family:'Sarabun',sans-serif;font-size:0.82rem;font-weight:600;color:var(--text-2);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .2s;}
+.tab-btn:hover{color:var(--primary);background:var(--primary-p);}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);}
+
+/* MAIN */
+main{max-width:900px;margin:0 auto;padding:32px 20px 90px;}
+.sec{display:none;animation:fadeUp .4s ease;}
+.sec.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.sec-title{font-family:'Fraunces',serif;font-size:1.55rem;color:var(--primary-d);margin-bottom:5px;}
+.sec-sub{color:var(--text-2);font-size:0.92rem;margin-bottom:24px;padding-bottom:14px;border-bottom:2px solid var(--primary-l);}
+
+/* TABLES */
+.gt{width:100%;border-collapse:collapse;margin-bottom:22px;font-size:0.89rem;}
+.gt thead tr{background:linear-gradient(135deg,var(--primary-d),var(--primary));}
+.gt th{padding:11px 14px;text-align:left;font-weight:600;font-size:0.8rem;letter-spacing:.5px;color:#fff;}
+.gt td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.gt tbody tr:hover{background:var(--primary-p);}
+.gt tbody tr:last-child td{border-bottom:none;}
+.gt .en{font-weight:700;color:var(--primary-d);}
+.gt .th{font-family:'Sarabun',sans-serif;color:var(--text-2);font-size:0.88rem;}
+.gt .ex{font-style:italic;font-size:0.82rem;color:var(--text-3);}
+
+/* CLICK-TO-REVEAL */
+.th-cell{cursor:pointer;user-select:none;}
+.th-dot{display:inline-block;width:55px;height:3px;background:var(--primary-l);border-radius:2px;vertical-align:middle;}
+.th-text{display:none;font-family:'Sarabun',sans-serif;color:var(--text-2);font-size:0.88rem;}
+.th-cell.revealed .th-dot{display:none;}
+.th-cell.revealed .th-text{display:inline;}
+.reveal-btn{display:inline-flex;align-items:center;gap:6px;background:var(--primary-p);border:1px solid var(--primary-l);color:var(--primary-d);padding:7px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;cursor:pointer;font-family:'Sarabun',sans-serif;transition:all .2s;margin-bottom:14px;}
+.reveal-btn:hover{background:var(--primary-l);}
+
+/* SPEAK BUTTON */
+.speak-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;border:none;background:var(--primary-p);color:var(--primary);cursor:pointer;transition:all .2s;flex-shrink:0;font-size:0.85rem;touch-action:manipulation;}
+.speak-btn:hover{background:var(--primary-l);transform:scale(1.1);}
+.speak-btn.speaking{background:var(--primary);color:#fff;animation:pulse .6s ease infinite alternate;}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.15)}}
+
+/* RULE BOXES */
+.rule-box{border-radius:var(--r);padding:15px 20px;margin-bottom:18px;border-left:4px solid;}
+.rule-box.tip{background:#F0FDF4;border-color:#10B981;}
+.rule-box.note{background:#EFF6FF;border-color:#3B82F6;}
+.rb-title{font-weight:700;font-size:0.78rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.tip .rb-title{color:#065F46;} .note .rb-title{color:#1D4ED8;}
+.rule-box p,.rule-box li{font-size:0.89rem;color:var(--text-2);}
+.rule-box ul{padding-left:18px;} .rule-box li{margin-bottom:4px;}
+
+/* INFO CARD */
+.info-card{background:rgba(180,83,9,0.07);border:1px solid var(--primary-l);border-radius:var(--r);padding:13px 17px;margin-bottom:18px;font-size:0.88rem;color:var(--primary-d);display:flex;align-items:flex-start;gap:9px;}
+.ic-icon{font-size:1.1rem;flex-shrink:0;margin-top:2px;}
+
+/* PROGRESS */
+.prog-wrap{margin-bottom:16px;}
+.prog-label{font-size:0.78rem;color:var(--text-3);margin-bottom:5px;}
+.prog-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--primary-d),var(--primary));border-radius:3px;transition:width .4s;width:0%;}
+
+/* BUTTONS */
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 22px;border-radius:50px;font-family:'Sarabun',sans-serif;font-weight:700;font-size:0.88rem;cursor:pointer;border:none;transition:all .2s;touch-action:manipulation;}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:hover{background:var(--primary-d);transform:translateY(-1px);box-shadow:0 4px 14px rgba(180,83,9,0.3);}
+.btn-ghost{background:transparent;color:var(--text-2);border:1.5px solid #E7E5E4;}
+.btn-ghost:hover{background:var(--surface2);border-color:var(--text-3);}
+.btn-sm{padding:8px 16px;font-size:0.82rem;}
+.btn-dark{background:var(--accent);color:#fff;}
+.btn-dark:hover{background:var(--accent-l);transform:translateY(-1px);}
+
+/* SCORE BOX */
+.score-box{display:none;border-radius:var(--r);padding:20px 24px;text-align:center;margin-top:22px;}
+.score-box.show{display:block;animation:fadeUp .4s ease;}
+.score-box.s-great{background:#D1FAE5;border:2px solid #10B981;}
+.score-box.s-good{background:#D1FAE5;border:2px solid #10B981;}
+.score-box.s-ok{background:#FFF7ED;border:2px solid #F97316;}
+.score-box.s-try{background:#FFE4E6;border:2px solid #F43F5E;}
+.score-num{font-family:'Fraunces',serif;font-size:3rem;line-height:1;margin-bottom:4px;}
+.s-great .score-num,.s-good .score-num{color:#065F46;}.s-ok .score-num{color:#C2410C;}.s-try .score-num{color:#9F1239;}
+.score-msg{font-weight:700;font-size:1rem;}
+.score-sub{font-size:0.85rem;color:var(--text-2);margin-top:4px;}
+
+/* ── FLASHCARDS ── */
+.fc-controls{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+.fc-counter{font-size:0.88rem;color:var(--text-3);font-weight:600;}
+.fc-filter{display:flex;gap:8px;flex-wrap:wrap;}
+.fc-filter-btn{padding:6px 14px;border-radius:20px;font-size:0.8rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--surface);color:var(--text-2);font-family:'Sarabun',sans-serif;transition:all .2s;touch-action:manipulation;}
+.fc-filter-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);}
+.fc-arena{display:flex;justify-content:center;align-items:center;min-height:280px;margin-bottom:20px;}
+.flashcard{width:100%;max-width:480px;min-height:240px;perspective:1000px;cursor:pointer;}
+.fc-inner{position:relative;width:100%;min-height:240px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);}
+.fc-inner.flipped{transform:rotateY(180deg);}
+.fc-front,.fc-back{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px;text-align:center;}
+.fc-front{background:linear-gradient(135deg,var(--primary-d),var(--primary));color:#fff;box-shadow:0 8px 32px rgba(180,83,9,0.25);}
+.fc-back{background:var(--surface);border:2px solid var(--primary-l);transform:rotateY(180deg);box-shadow:0 8px 32px rgba(0,0,0,0.08);}
+.fc-emoji{font-size:2.8rem;margin-bottom:10px;line-height:1;}
+.fc-word{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:700;margin-bottom:6px;}
+.fc-front .fc-word{color:#fff;}
+.fc-back .fc-word{color:var(--primary-d);}
+.fc-hint{font-size:0.82rem;opacity:.7;margin-top:4px;}
+.fc-front .fc-hint{color:rgba(255,255,255,0.7);}
+.fc-th{font-family:'Sarabun',sans-serif;font-size:1.1rem;color:var(--text-2);margin-bottom:8px;}
+.fc-ex{font-style:italic;font-size:0.85rem;color:var(--text-3);line-height:1.5;}
+.fc-nav{display:flex;align-items:center;justify-content:center;gap:16px;}
+.fc-nav-btn{width:44px;height:44px;border-radius:50%;border:2px solid var(--border);background:var(--surface);color:var(--primary);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;touch-action:manipulation;}
+.fc-nav-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+.fc-speak{width:40px;height:40px;border-radius:50%;border:none;background:var(--primary-p);color:var(--primary);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.fc-speak:hover{background:var(--primary);color:#fff;}
+.fc-speak.speaking{background:var(--primary);color:#fff;}
+
+/* ── VOCAB GRID (opinions, problems, advice) ── */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-bottom:22px;}
+.vc-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:6px;transition:all .2s;}
+.vc-card:hover{border-color:var(--primary);box-shadow:0 2px 12px var(--primary-p);}
+.vc-top{display:flex;align-items:center;gap:10px;}
+.vc-icon{font-size:1.3rem;flex-shrink:0;}
+.vc-en{font-weight:700;color:var(--primary-d);font-size:0.95rem;flex:1;}
+.vc-th-wrap{cursor:pointer;user-select:none;}
+.vc-th-dot{display:inline-block;width:50px;height:3px;background:var(--primary-l);border-radius:2px;vertical-align:middle;}
+.vc-th-text{display:none;font-family:'Sarabun',sans-serif;color:var(--text-2);font-size:0.87rem;}
+.vc-card.revealed .vc-th-dot{display:none;}
+.vc-card.revealed .vc-th-text{display:inline;}
+.vc-usage{font-size:0.78rem;color:var(--text-3);font-style:italic;}
+.vc-ex{font-size:0.82rem;color:var(--text-3);font-style:italic;border-top:1px solid var(--border);padding-top:6px;margin-top:2px;}
+
+/* STRENGTH BADGE */
+.str-badge{display:inline-block;font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:10px;}
+.str-mild{background:#FEF3C7;color:#92400E;}
+.str-gentle{background:#D1FAE5;color:#065F46;}
+.str-strong{background:#DBEAFE;color:#1E40AF;}
+.str-vstrong{background:#FCE7F3;color:#9D174D;}
+
+/* ── SENTENCE BUILDER ── */
+.sb-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 18px;margin-bottom:14px;}
+.sb-q{font-size:0.9rem;color:var(--text-2);margin-bottom:10px;font-style:italic;}
+.sb-th{font-size:0.88rem;color:var(--primary-d);font-weight:600;margin-bottom:12px;}
+.sb-drop-zone{min-height:44px;border:2px dashed var(--primary-l);border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:12px;background:var(--bg);transition:all .2s;}
+.sb-drop-zone.drag-over{border-color:var(--primary);background:var(--primary-p);}
+.sb-words{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
+.sb-word{padding:7px 13px;border-radius:20px;background:var(--accent);color:#fff;font-size:0.88rem;font-weight:600;cursor:pointer;user-select:none;transition:all .2s;border:none;font-family:'Sarabun',sans-serif;touch-action:manipulation;}
+.sb-word:hover{background:var(--accent-l);transform:translateY(-1px);}
+.sb-word.placed{background:var(--primary);color:#fff;}
+.sb-word.dragging{opacity:.4;}
+.sb-placed-word{padding:6px 12px;border-radius:20px;background:var(--primary);color:#fff;font-size:0.88rem;font-weight:600;cursor:pointer;user-select:none;touch-action:manipulation;}
+.sb-placeholder{color:var(--text-3);font-size:0.85rem;font-style:italic;}
+.sb-fb{display:none;margin-top:8px;border-radius:8px;padding:10px 14px;font-size:0.85rem;line-height:1.55;}
+.sb-fb.show{display:block;}
+.sb-fb.correct{background:var(--correct-bg);border-left:3px solid var(--correct-b);color:var(--correct-t);}
+.sb-fb.wrong{background:var(--wrong-bg);border-left:3px solid var(--wrong-b);color:var(--wrong-t);}
+
+/* ── PROBLEM-SOLUTION MATCH ── */
+.ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;}
+.ps-col-title{font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--text-3);margin-bottom:8px;}
+.ps-pill{padding:11px 14px;border-radius:10px;font-size:0.87rem;cursor:pointer;transition:all .2s;border:1.5px solid var(--border);background:var(--surface);line-height:1.45;margin-bottom:8px;touch-action:manipulation;}
+.ps-left .ps-pill{font-weight:600;color:var(--primary-d);}
+.ps-pill:hover:not(.matched){border-color:var(--primary);background:var(--primary-p);}
+.ps-pill.selected{border-color:var(--primary);background:var(--primary-p);box-shadow:0 0 0 2px var(--primary-l);}
+.ps-pill.matched{border-color:var(--correct-b);background:var(--correct-bg);color:var(--correct-t);cursor:default;pointer-events:none;}
+.ps-pill.wrong-flash{border-color:var(--wrong-b);background:var(--wrong-bg);animation:flash .5s;}
+@keyframes flash{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── MCQ ── */
+.mcq-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;margin-bottom:15px;}
+.mcq-q{font-size:0.96rem;font-weight:600;margin-bottom:13px;line-height:1.55;}
+.mcq-opts{display:flex;flex-direction:column;gap:7px;}
+.mcq-opt{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);cursor:pointer;font-size:0.9rem;transition:all .2s;touch-action:manipulation;}
+.mcq-opt:hover{border-color:var(--primary);background:var(--primary-p);}
+.mcq-opt.correct{background:var(--correct-bg);border-color:var(--correct-b);color:var(--correct-t);pointer-events:none;}
+.mcq-opt.wrong{background:var(--wrong-bg);border-color:var(--wrong-b);color:var(--wrong-t);pointer-events:none;}
+.mcq-opt.disabled{opacity:.45;pointer-events:none;}
+.opt-letter{flex-shrink:0;width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.76rem;background:var(--surface2);color:var(--text-2);}
+.mcq-opt.correct .opt-letter{background:var(--correct-b);color:#fff;}
+.mcq-opt.wrong .opt-letter{background:var(--wrong-b);color:#fff;}
+.mcq-exp{display:none;margin-top:9px;padding:10px 14px;border-radius:8px;font-size:0.85rem;font-family:'Sarabun',sans-serif;line-height:1.55;}
+.mcq-exp.show{display:block;}
+.mcq-exp.correct{background:var(--correct-bg);color:var(--correct-t);border-left:3px solid var(--correct-b);}
+.mcq-exp.wrong{background:var(--wrong-bg);color:var(--wrong-t);border-left:3px solid var(--wrong-b);}
+
+/* FOOTER */
+footer{text-align:center;padding:28px 20px;border-top:1px solid var(--border);color:var(--text-3);font-size:0.8rem;}
+footer strong{font-family:'Fraunces',serif;font-size:0.96rem;color:var(--primary-d);}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  header{padding:28px 16px 24px;}
+  .tab-btn{padding:11px 10px;font-size:0.74rem;}
+  .ps-grid{grid-template-columns:1fr;}
+  .vocab-grid{grid-template-columns:1fr;}
+  .gt{font-size:0.8rem;}.gt th,.gt td{padding:8px 10px;}
+  .score-num{font-size:2.5rem;}
+  .flashcard{max-width:100%;}
+  .fc-word{font-size:1.5rem;}
+  /* Sentence builder mobile */
+  .sb-word{padding:10px 14px;font-size:0.92rem;min-height:40px;touch-action:manipulation;}
+  .sb-placed-word{padding:9px 13px;font-size:0.92rem;min-height:40px;touch-action:manipulation;}
+  .sb-drop-zone{min-height:56px;padding:10px 12px;gap:8px;}
+  .sb-words{gap:9px;}
+  /* Flashcard mobile */
+  .fc-front,.fc-back{padding:22px 16px;}
+  .fc-nav-btn{width:48px;height:48px;}
+  .fc-speak{width:44px;height:44px;}
+  /* Problem-Solution mobile */
+  .ps-pill{padding:13px 14px;font-size:0.9rem;min-height:44px;}
+  /* MCQ mobile */
+  .mcq-opt{padding:12px 14px;min-height:44px;}
+  .opt-letter{width:30px;height:30px;}
+}
+@media(max-width:380px){
+  .tab-btn{padding:10px 8px;font-size:0.7rem;}
+  .sb-word{padding:9px 11px;font-size:0.85rem;}
+  .sb-placed-word{padding:8px 11px;font-size:0.85rem;}
+}
+@media(min-width:601px) and (max-width:900px){
+  main{padding:28px 24px 80px;}
+  .sb-word{padding:9px 14px;font-size:0.9rem;}
+  .sb-placed-word{padding:8px 13px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hi">
+    <div class="lesson-badge">Lesson 7 · Vocabulary</div>
+    <h1>Word Power<br><span>Feelings, Opinions & Problems</span></h1>
+    <div class="hchips">
+      <span class="hchip">😊 Feeling Adjectives</span>
+      <span class="hchip">💬 Opinion Expressions</span>
+      <span class="hchip">⚠️ Problem Vocab</span>
+      <span class="hchip">💡 Advice Expressions</span>
+      <span class="hchip">🎯 A2–B1 Level</span>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner">
+    <button class="tab-btn active" onclick="go('s1',this)">📖 Overview</button>
+    <button class="tab-btn" onclick="go('s2',this)">🎴 Flashcards</button>
+    <button class="tab-btn" onclick="go('s3',this)">💬 Opinions</button>
+    <button class="tab-btn" onclick="go('s4',this)">⚠️ Problems</button>
+    <button class="tab-btn" onclick="go('s5',this)">💡 Advice</button>
+    <button class="tab-btn" onclick="go('s6',this)">🧩 Sentence Builder</button>
+    <button class="tab-btn" onclick="go('s7',this)">🎮 Problem-Solution</button>
+    <button class="tab-btn" onclick="go('s8',this)">🧪 Vocab Quiz</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══════════════ S1 OVERVIEW ═══════════════ -->
+<section class="sec active" id="s1">
+  <h2 class="sec-title">Overview — Feeling Adjectives</h2>
+  <p class="sec-sub">คลิกช่องภาษาไทยเพื่อดูคำแปล | กดปุ่ม 🔊 เพื่อฟังการออกเสียง</p>
+
+  <button class="reveal-btn" onclick="revealAll('feel-tbody',this)">👁️ แสดงคำแปลทั้งหมด</button>
+  <table class="gt">
+    <thead><tr><th>Word</th><th>🔊</th><th>Emoji</th><th>🇹🇭 ภาษาไทย</th><th>Example</th></tr></thead>
+    <tbody id="feel-tbody">
+      <tr><td class="en">anxious</td><td><button class="speak-btn" onclick="speak('anxious',this)">🔊</button></td><td>😰</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">วิตกกังวล</span></td><td class="ex">She felt anxious before the exam.</td></tr>
+      <tr><td class="en">relieved</td><td><button class="speak-btn" onclick="speak('relieved',this)">🔊</button></td><td>😮‍💨</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">โล่งใจ</span></td><td class="ex">He was relieved to hear the good news.</td></tr>
+      <tr><td class="en">exhausted</td><td><button class="speak-btn" onclick="speak('exhausted',this)">🔊</button></td><td>😩</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">เหนื่อยล้ามาก</span></td><td class="ex">I'm exhausted after working all day.</td></tr>
+      <tr><td class="en">overwhelmed</td><td><button class="speak-btn" onclick="speak('overwhelmed',this)">🔊</button></td><td>🤯</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">รู้สึกรับมือไม่ไหว</span></td><td class="ex">She felt overwhelmed with too much work.</td></tr>
+      <tr><td class="en">confident</td><td><button class="speak-btn" onclick="speak('confident',this)">🔊</button></td><td>😎</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">มั่นใจ</span></td><td class="ex">He felt confident before his presentation.</td></tr>
+      <tr><td class="en">embarrassed</td><td><button class="speak-btn" onclick="speak('embarrassed',this)">🔊</button></td><td>😳</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">อาย / กระดากอาย</span></td><td class="ex">She was embarrassed when she forgot his name.</td></tr>
+      <tr><td class="en">frustrated</td><td><button class="speak-btn" onclick="speak('frustrated',this)">🔊</button></td><td>😤</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">หงุดหงิด / ผิดหวัง</span></td><td class="ex">I'm frustrated because I can't solve this.</td></tr>
+      <tr><td class="en">grateful</td><td><button class="speak-btn" onclick="speak('grateful',this)">🔊</button></td><td>🙏</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">ซาบซึ้ง / ขอบคุณจากใจ</span></td><td class="ex">I'm grateful for all your help.</td></tr>
+      <tr><td class="en">nervous</td><td><button class="speak-btn" onclick="speak('nervous',this)">🔊</button></td><td>😬</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">ประหม่า / กังวล</span></td><td class="ex">He was nervous about speaking in public.</td></tr>
+      <tr><td class="en">disappointed</td><td><button class="speak-btn" onclick="speak('disappointed',this)">🔊</button></td><td>😞</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">ผิดหวัง</span></td><td class="ex">She was disappointed with her test results.</td></tr>
+      <tr><td class="en">excited</td><td><button class="speak-btn" onclick="speak('excited',this)">🔊</button></td><td>🤩</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">ตื่นเต้น (แบบดีใจ)</span></td><td class="ex">The children were excited about the trip.</td></tr>
+      <tr><td class="en">bored</td><td><button class="speak-btn" onclick="speak('bored',this)">🔊</button></td><td>😑</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">เบื่อ</span></td><td class="ex">He felt bored during the long meeting.</td></tr>
+      <tr><td class="en">upset</td><td><button class="speak-btn" onclick="speak('upset',this)">🔊</button></td><td>😢</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">ไม่สบายใจ / เสียใจ</span></td><td class="ex">She was upset when her friend cancelled.</td></tr>
+      <tr><td class="en">proud</td><td><button class="speak-btn" onclick="speak('proud',this)">🔊</button></td><td>🥹</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">ภูมิใจ</span></td><td class="ex">His parents were proud of his achievement.</td></tr>
+      <tr><td class="en">hopeful</td><td><button class="speak-btn" onclick="speak('hopeful',this)">🔊</button></td><td>🌟</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">มีความหวัง</span></td><td class="ex">They felt hopeful about the future.</td></tr>
+      <tr><td class="en">lonely</td><td><button class="speak-btn" onclick="speak('lonely',this)">🔊</button></td><td>🥺</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">รู้สึกเดียวดาย</span></td><td class="ex">He felt lonely living far from his family.</td></tr>
+      <tr><td class="en">jealous</td><td><button class="speak-btn" onclick="speak('jealous',this)">🔊</button></td><td>😒</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">อิจฉา / หึงหวง</span></td><td class="ex">She felt jealous of her colleague's promotion.</td></tr>
+      <tr><td class="en">confused</td><td><button class="speak-btn" onclick="speak('confused',this)">🔊</button></td><td>😵</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">สับสน</span></td><td class="ex">I'm confused by these instructions.</td></tr>
+      <tr><td class="en">cheerful</td><td><button class="speak-btn" onclick="speak('cheerful',this)">🔊</button></td><td>😄</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">ร่าเริง / สดใส</span></td><td class="ex">She's always cheerful in the morning.</td></tr>
+      <tr><td class="en">miserable</td><td><button class="speak-btn" onclick="speak('miserable',this)">🔊</button></td><td>😭</td><td class="th-cell" onclick="toggleTh(this)"><span class="th-dot"></span><span class="th-text">ทุกข์ใจมาก</span></td><td class="ex">He felt miserable after losing his job.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="rule-box tip">
+    <div class="rb-title">💡 Feeling vs Bored/Boring</div>
+    <ul>
+      <li><strong>I'm bored.</strong> = ฉันรู้สึกเบื่อ (พูดถึงความรู้สึกของตัวเอง)</li>
+      <li><strong>The class is boring.</strong> = ชั้นเรียนนั้นน่าเบื่อ (พูดถึงสิ่งของ/เหตุการณ์)</li>
+      <li>กฎเดียวกันกับ: excited/exciting | confused/confusing | disappointed/disappointing</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ S2 FLASHCARDS ═══════════════ -->
+<section class="sec" id="s2">
+  <h2 class="sec-title">Flashcards — Feeling Adjectives</h2>
+  <p class="sec-sub">คลิกการ์ดเพื่อพลิกดูคำแปล | กด 🔊 เพื่อฟังการออกเสียง | เลือกกลุ่มคำที่ต้องการฝึก</p>
+
+  <div class="fc-controls">
+    <div class="fc-filter">
+      <button class="fc-filter-btn active" onclick="filterCards('all',this)">ทั้งหมด (20)</button>
+      <button class="fc-filter-btn" onclick="filterCards('positive',this)">😊 Positive (7)</button>
+      <button class="fc-filter-btn" onclick="filterCards('negative',this)">😔 Negative (10)</button>
+      <button class="fc-filter-btn" onclick="filterCards('mixed',this)">😐 Mixed (3)</button>
+    </div>
+    <div class="fc-counter" id="fc-counter">1 / 20</div>
+  </div>
+
+  <div class="fc-arena">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="fc-inner" id="fc-inner">
+        <div class="fc-front">
+          <div class="fc-emoji" id="fc-emoji">😰</div>
+          <div class="fc-word" id="fc-front-word">anxious</div>
+          <div class="fc-hint">คลิกเพื่อดูคำแปล 👆</div>
+        </div>
+        <div class="fc-back">
+          <div class="fc-emoji" id="fc-back-emoji">😰</div>
+          <div class="fc-word" id="fc-back-word">anxious</div>
+          <div class="fc-th" id="fc-th">วิตกกังวล</div>
+          <div class="fc-ex" id="fc-ex">She felt anxious before the exam.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-nav">
+    <button class="fc-nav-btn" onclick="prevCard()">←</button>
+    <button class="fc-speak" id="fc-speak-btn" onclick="speakCurrent()">🔊</button>
+    <button class="fc-nav-btn" onclick="nextCard()">→</button>
+  </div>
+
+  <div style="text-align:center;margin-top:16px;">
+    <button class="btn btn-ghost btn-sm" onclick="shuffleCards()">🔀 สลับการ์ด</button>
+    <button class="btn btn-ghost btn-sm" onclick="resetCards()">🔄 เริ่มใหม่</button>
+  </div>
+</section>
+
+<!-- ═══════════════ S3 OPINIONS ═══════════════ -->
+<section class="sec" id="s3">
+  <h2 class="sec-title">Opinion Expressions</h2>
+  <p class="sec-sub">คลิกการ์ดเพื่อดูคำแปล | กด 🔊 เพื่อฟังการออกเสียง</p>
+
+  <div class="info-card"><span class="ic-icon">💬</span><span>Expressions เหล่านี้ใช้แสดงความคิดเห็นในการสนทนาและงานเขียน — ฝึกใช้ให้คล่องนะคะ!</span></div>
+
+  <button class="reveal-btn" onclick="revealAllCards('opinions-grid')">👁️ แสดงคำแปลทั้งหมด</button>
+  <div class="vocab-grid" id="opinions-grid">
+  </div>
+
+  <div class="rule-box note">
+    <div class="rb-title">📝 การใช้ Opinion Expressions ในการเขียน</div>
+    <ul>
+      <li><strong>In my opinion / Personally</strong> — เหมาะกับการเขียน essay และพูดทั่วไป</li>
+      <li><strong>I feel that / I think</strong> — ใช้ได้ทุกสถานการณ์ ทั้ง formal และ informal</li>
+      <li><strong>As far as I'm concerned</strong> — ค่อนข้าง formal เหมาะกับการเขียนหรือการประชุม</li>
+      <li><strong>It depends.</strong> — ใช้เมื่อคำตอบขึ้นอยู่กับหลายปัจจัย ไม่ตอบตรงๆ</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ S4 PROBLEMS ═══════════════ -->
+<section class="sec" id="s4">
+  <h2 class="sec-title">Problem Vocabulary</h2>
+  <p class="sec-sub">คำศัพท์สำหรับอธิบายปัญหาและสถานการณ์ยากลำบาก | คลิกการ์ดดูคำแปล</p>
+
+  <button class="reveal-btn" onclick="revealAllCards('problems-grid')">👁️ แสดงคำแปลทั้งหมด</button>
+  <div class="vocab-grid" id="problems-grid">
+  </div>
+
+  <div class="rule-box tip">
+    <div class="rb-title">💡 Problem vs Issue vs Difficulty</div>
+    <ul>
+      <li><strong>Problem</strong> — ใช้ได้ทั่วไป ทุกระดับ formal/informal</li>
+      <li><strong>Issue</strong> — สุภาพกว่า problem เล็กน้อย มักใช้ในบริบทงานหรือการอภิปราย</li>
+      <li><strong>Difficulty</strong> — เน้นว่าสิ่งนั้นทำได้ยาก มักใช้คู่กับ "have difficulty + V-ing"</li>
+      <li><strong>Challenge</strong> — มีนัยบวกกว่า — ความท้าทายที่เอาชนะได้</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ S5 ADVICE ═══════════════ -->
+<section class="sec" id="s5">
+  <h2 class="sec-title">Advice Expressions</h2>
+  <p class="sec-sub">วิธีให้คำแนะนำตามระดับความแข็งแกร่งของคำ | คลิกการ์ดดูคำแปล</p>
+
+  <div class="info-card"><span class="ic-icon">💡</span><span>เลือก expression ให้เหมาะกับสถานการณ์ — คำแนะนำที่แข็งเกินไปอาจฟังดูหยาบหรือบังคับได้ค่ะ</span></div>
+
+  <button class="reveal-btn" onclick="revealAllCards('advice-grid')">👁️ แสดงคำแปลทั้งหมด</button>
+  <div class="vocab-grid" id="advice-grid">
+  </div>
+
+  <div class="rule-box note">
+    <div class="rb-title">📊 Strength Scale — เลือกให้เหมาะสถานการณ์</div>
+    <p style="margin-bottom:8px;">🟡 <strong>Mild</strong> (You should / Why don't you) — เพื่อนแนะนำเพื่อน</p>
+    <p style="margin-bottom:8px;">🟢 <strong>Gentle</strong> (Have you tried / It might help) — สุภาพ ไม่กดดัน</p>
+    <p style="margin-bottom:8px;">🔵 <strong>Strong</strong> (If I were you / The best thing) — เน้นว่าสำคัญมาก</p>
+    <p>🔴 <strong>Very Strong</strong> (Whatever you do, don't) — เตือนอย่างจริงจัง</p>
+  </div>
+</section>
+
+<!-- ═══════════════ S6 SENTENCE BUILDER ═══════════════ -->
+<section class="sec" id="s6">
+  <h2 class="sec-title">Sentence Builder</h2>
+  <p class="sec-sub">คลิกคำเพื่อเรียงเป็นประโยคที่ถูกต้อง คลิกคำในช่องเพื่อเอาออก</p>
+
+  <div class="info-card"><span class="ic-icon">🧩</span><span>อ่านคำแปลภาษาไทย แล้วคลิกคำเรียงเป็นประโยคภาษาอังกฤษที่ถูกต้องค่ะ</span></div>
+
+  <div class="prog-wrap">
+    <div class="prog-label" id="sb-label">ทำแล้ว 0/6</div>
+    <div class="prog-bar"><div class="prog-fill" id="sb-prog"></div></div>
+  </div>
+
+  <div id="sb-container"></div>
+
+  <div class="score-box" id="sb-score">
+    <div class="score-num" id="sb-score-num"></div>
+    <div class="score-msg" id="sb-score-msg"></div>
+    <div class="score-sub" id="sb-score-sub"></div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="checkAllSb()">✅ ตรวจทุกข้อ</button>
+    <button class="btn btn-ghost btn-sm" onclick="resetSb()">🔄 เริ่มใหม่</button>
+  </div>
+</section>
+
+<!-- ═══════════════ S7 PROBLEM-SOLUTION ═══════════════ -->
+<section class="sec" id="s7">
+  <h2 class="sec-title">Problem-Solution Game</h2>
+  <p class="sec-sub">จับคู่ปัญหากับคำแนะนำที่เหมาะสมที่สุด</p>
+
+  <div class="info-card"><span class="ic-icon">🎮</span><span>คลิกปัญหาทางซ้าย แล้วคลิกคำแนะนำทางขวาที่ตรงกัน จับคู่ให้ครบทั้งหมดค่ะ</span></div>
+
+  <div class="prog-wrap">
+    <div class="prog-label" id="ps-label">จับคู่แล้ว 0/8</div>
+    <div class="prog-bar"><div class="prog-fill" id="ps-prog"></div></div>
+  </div>
+
+  <div class="ps-grid">
+    <div class="ps-left">
+      <div class="ps-col-title">⚠️ Problem</div>
+      <div id="ps-left-col"></div>
+    </div>
+    <div>
+      <div class="ps-col-title">💡 Advice</div>
+      <div id="ps-right-col"></div>
+    </div>
+  </div>
+
+  <div class="score-box" id="ps-score">
+    <div class="score-num">🎉</div>
+    <div class="score-msg">จับคู่ครบแล้ว! ยอดเยี่ยมมากค่ะ!</div>
+    <div class="score-sub">คุณเลือกคำแนะนำที่เหมาะกับแต่ละปัญหาได้ครบถ้วน</div>
+  </div>
+  <div class="btn-row"><button class="btn btn-ghost btn-sm" onclick="resetPs()">🔄 เล่นใหม่</button></div>
+</section>
+
+<!-- ═══════════════ S8 MCQ QUIZ ═══════════════ -->
+<section class="sec" id="s8">
+  <h2 class="sec-title">Vocab Quiz</h2>
+  <p class="sec-sub">เลือกคำตอบที่ถูกต้องที่สุด — 12 ข้อ พร้อมคำอธิบายภาษาไทย</p>
+
+  <div class="prog-wrap">
+    <div class="prog-label" id="mcq-label">ตอบแล้ว 0/12</div>
+    <div class="prog-bar"><div class="prog-fill" id="mcq-prog"></div></div>
+  </div>
+
+  <div id="mcq-container"></div>
+
+  <div class="score-box" id="mcq-score">
+    <div class="score-num" id="mcq-score-num"></div>
+    <div class="score-msg" id="mcq-score-msg"></div>
+    <div class="score-sub" id="mcq-score-sub"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>Steady Ground™</strong></p>
+  <p style="margin-top:4px;font-size:0.78rem;">Train Smarter. Build Stronger Foundations.</p>
+  <p style="margin-top:4px;font-size:0.78rem;">by Kru Jaa</p>
+</footer>
+
+<script>
+// ── NAV ──────────────────────────────────────
+function go(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── TEXT-TO-SPEECH ────────────────────────────
+let currentSpeech=null;
+function speak(text,btn){
+  if(currentSpeech){window.speechSynthesis.cancel();}
+  const utt=new SpeechSynthesisUtterance(text);
+  utt.lang='en-US'; utt.rate=0.85; utt.pitch=1;
+  if(btn){
+    btn.classList.add('speaking');
+    utt.onend=()=>btn.classList.remove('speaking');
+    utt.onerror=()=>btn.classList.remove('speaking');
+  }
+  currentSpeech=utt;
+  window.speechSynthesis.speak(utt);
+}
+function speakCurrent(){
+  const word=fcDeck[fcIndex]?.word;
+  if(word) speak(word, document.getElementById('fc-speak-btn'));
+}
+
+// ── CLICK-TO-REVEAL ───────────────────────────
+function toggleTh(cell){cell.classList.toggle('revealed');}
+function revealAll(tbodyId,btn){
+  const cells=document.getElementById(tbodyId).querySelectorAll('.th-cell');
+  const allRevealed=[...cells].every(c=>c.classList.contains('revealed'));
+  cells.forEach(c=>allRevealed?c.classList.remove('revealed'):c.classList.add('revealed'));
+  btn.textContent=allRevealed?'👁️ แสดงคำแปลทั้งหมด':'🙈 ซ่อนคำแปลทั้งหมด';
+}
+function revealAllCards(gridId){
+  const cards=document.getElementById(gridId).querySelectorAll('.vc-card');
+  const allRevealed=[...cards].every(c=>c.classList.contains('revealed'));
+  cards.forEach(c=>allRevealed?c.classList.remove('revealed'):c.classList.add('revealed'));
+}
+
+// ── FLASHCARD DATA ────────────────────────────
+const allCards=[
+  {word:'anxious',emoji:'😰',th:'วิตกกังวล',ex:'She felt anxious before the exam.',group:'negative'},
+  {word:'relieved',emoji:'😮‍💨',th:'โล่งใจ',ex:'He was relieved to hear the good news.',group:'positive'},
+  {word:'exhausted',emoji:'😩',th:'เหนื่อยล้ามาก',ex:'I\'m exhausted after working all day.',group:'negative'},
+  {word:'overwhelmed',emoji:'🤯',th:'รู้สึกรับมือไม่ไหว',ex:'She felt overwhelmed with too much work.',group:'negative'},
+  {word:'confident',emoji:'😎',th:'มั่นใจ',ex:'He felt confident before his presentation.',group:'positive'},
+  {word:'embarrassed',emoji:'😳',th:'อาย / กระดากอาย',ex:'She was embarrassed when she forgot his name.',group:'negative'},
+  {word:'frustrated',emoji:'😤',th:'หงุดหงิด / ผิดหวัง',ex:'I\'m frustrated because I can\'t solve this.',group:'negative'},
+  {word:'grateful',emoji:'🙏',th:'ซาบซึ้ง / ขอบคุณจากใจ',ex:'I\'m grateful for all your help.',group:'positive'},
+  {word:'nervous',emoji:'😬',th:'ประหม่า / กังวล',ex:'He was nervous about speaking in public.',group:'negative'},
+  {word:'disappointed',emoji:'😞',th:'ผิดหวัง',ex:'She was disappointed with her test results.',group:'negative'},
+  {word:'excited',emoji:'🤩',th:'ตื่นเต้น (แบบดีใจ)',ex:'The children were excited about the trip.',group:'positive'},
+  {word:'bored',emoji:'😑',th:'เบื่อ',ex:'He felt bored during the long meeting.',group:'negative'},
+  {word:'upset',emoji:'😢',th:'ไม่สบายใจ / เสียใจ',ex:'She was upset when her friend cancelled.',group:'negative'},
+  {word:'proud',emoji:'🥹',th:'ภูมิใจ',ex:'His parents were proud of his achievement.',group:'positive'},
+  {word:'hopeful',emoji:'🌟',th:'มีความหวัง',ex:'They felt hopeful about the future.',group:'positive'},
+  {word:'lonely',emoji:'🥺',th:'รู้สึกเดียวดาย',ex:'He felt lonely living far from his family.',group:'negative'},
+  {word:'jealous',emoji:'😒',th:'อิจฉา / หึงหวง',ex:'She felt jealous of her colleague\'s promotion.',group:'negative'},
+  {word:'confused',emoji:'😵',th:'สับสน',ex:'I\'m confused by these instructions.',group:'mixed'},
+  {word:'cheerful',emoji:'😄',th:'ร่าเริง / สดใส',ex:'She\'s always cheerful in the morning.',group:'positive'},
+  {word:'miserable',emoji:'😭',th:'ทุกข์ใจมาก',ex:'He felt miserable after losing his job.',group:'negative'},
+];
+let fcDeck=[...allCards], fcIndex=0, fcFlipped=false;
+
+function filterCards(group, btn){
+  document.querySelectorAll('.fc-filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  fcDeck = group==='all' ? [...allCards] : allCards.filter(c=>c.group===group);
+  fcIndex=0; fcFlipped=false;
+  updateCard();
+}
+function updateCard(){
+  if(!fcDeck.length)return;
+  const c=fcDeck[fcIndex];
+  document.getElementById('fc-emoji').textContent=c.emoji;
+  document.getElementById('fc-front-word').textContent=c.word;
+  document.getElementById('fc-back-emoji').textContent=c.emoji;
+  document.getElementById('fc-back-word').textContent=c.word;
+  document.getElementById('fc-th').textContent=c.th;
+  document.getElementById('fc-ex').textContent=c.ex;
+  document.getElementById('fc-counter').textContent=`${fcIndex+1} / ${fcDeck.length}`;
+  document.getElementById('fc-inner').classList.remove('flipped');
+  fcFlipped=false;
+}
+function flipCard(){
+  const inner=document.getElementById('fc-inner');
+  fcFlipped=!fcFlipped;
+  inner.classList.toggle('flipped',fcFlipped);
+  if(!fcFlipped) {} else speak(fcDeck[fcIndex].word);
+}
+function nextCard(){fcIndex=(fcIndex+1)%fcDeck.length;updateCard();}
+function prevCard(){fcIndex=(fcIndex-1+fcDeck.length)%fcDeck.length;updateCard();}
+function shuffleCards(){fcDeck.sort(()=>Math.random()-.5);fcIndex=0;updateCard();}
+function resetCards(){fcDeck=[...allCards];fcIndex=0;updateCard();}
+
+// ── OPINION DATA ─────────────────────────────
+const opinionsData=[
+  {icon:'💭',en:'In my opinion, ...',th:'ในความเห็นของฉัน...',usage:'เริ่มแสดงความเห็น'},
+  {icon:'🤔',en:'I think / I believe ...',th:'ฉันคิดว่า...',usage:'ทั่วไป, casual'},
+  {icon:'❤️',en:'I feel that ...',th:'ฉันรู้สึกว่า...',usage:'เน้นความรู้สึกส่วนตัว'},
+  {icon:'💪',en:"I'm convinced that ...",th:'ฉันมั่นใจว่า...',usage:'เน้นความมั่นใจ'},
+  {icon:'🙋',en:"As far as I'm concerned, ...",th:'สำหรับฉันแล้ว...',usage:'เน้นมุมมองส่วนตัว'},
+  {icon:'🔍',en:'It seems to me that ...',th:'ดูเหมือนว่า...',usage:'แสดงความเห็นอย่างนุ่มนวล'},
+  {icon:'🤷',en:"I'm not sure, but ...",th:'ฉันไม่แน่ใจนัก แต่...',usage:'แสดงความลังเล'},
+  {icon:'👤',en:'Personally, I think ...',th:'ส่วนตัวฉันคิดว่า...',usage:'เน้นว่าเป็นความเห็นส่วนตัว'},
+  {icon:'👍',en:"That's a good point.",th:'นั่นเป็นประเด็นที่ดีนะ',usage:'ตอบรับความเห็นผู้อื่น'},
+  {icon:'🔄',en:'I see what you mean, but ...',th:'ฉันเข้าใจที่คุณพูด แต่...',usage:'ไม่เห็นด้วยอย่างนุ่มนวล'},
+  {icon:'✅',en:'I agree / I disagree.',th:'ฉันเห็นด้วย / ไม่เห็นด้วย',usage:'ตรงไปตรงมา'},
+  {icon:'🎉',en:'I totally agree!',th:'ฉันเห็นด้วยอย่างยิ่ง!',usage:'เน้นความเห็นด้วย'},
+  {icon:'❓',en:"I'm not sure I agree.",th:'ฉันไม่แน่ใจว่าฉันเห็นด้วย',usage:'ไม่เห็นด้วยอย่างนุ่มนวล'},
+  {icon:'⚖️',en:"That's a fair point.",th:'ก็มีเหตุผลนะ',usage:'รับฟังแต่ยังไม่เห็นด้วย 100%'},
+  {icon:'🎭',en:'It depends.',th:'ขึ้นอยู่กับสถานการณ์',usage:'ตอบแบบเป็นกลาง'},
+  {icon:'↔️',en:'On the other hand, ...',th:'ในทางกลับกัน...',usage:'แสดงมุมมองตรงข้าม'},
+];
+
+// ── PROBLEM DATA ─────────────────────────────
+const problemsData=[
+  {icon:'⚙️',en:'issue',th:'ปัญหา / ประเด็น',ex:'There\'s an issue with my internet connection.'},
+  {icon:'🏔️',en:'challenge',th:'ความท้าทาย',ex:'Learning a new language is a big challenge.'},
+  {icon:'😓',en:'difficulty',th:'ความยากลำบาก',ex:'She had difficulty finding a parking space.'},
+  {icon:'🚧',en:'obstacle',th:'อุปสรรค',ex:'Money was the main obstacle to her dream.'},
+  {icon:'⚔️',en:'conflict',th:'ความขัดแย้ง',ex:'There was a conflict between the two teams.'},
+  {icon:'🤦',en:'misunderstanding',th:'ความเข้าใจผิด',ex:'The argument started from a misunderstanding.'},
+  {icon:'⚖️',en:'pressure',th:'ความกดดัน',ex:'He was under a lot of pressure at work.'},
+  {icon:'🚨',en:'crisis',th:'วิกฤต',ex:'The company faced a serious financial crisis.'},
+  {icon:'📋',en:'complaint',th:'ข้อร้องเรียน',ex:'She made a complaint about the service.'},
+  {icon:'❌',en:'mistake',th:'ความผิดพลาด',ex:'Everyone makes mistakes sometimes.'},
+  {icon:'💔',en:'failure',th:'ความล้มเหลว',ex:'He saw his failure as a learning experience.'},
+  {icon:'📦',en:'shortage',th:'การขาดแคลน',ex:'There is a shortage of nurses in the country.'},
+  {icon:'⏰',en:'delay',th:'การล่าช้า',ex:'The flight had a two-hour delay.'},
+  {icon:'💥',en:'damage',th:'ความเสียหาย',ex:'The storm caused serious damage to the roof.'},
+  {icon:'📉',en:'loss',th:'การสูญเสีย',ex:'The company reported a financial loss this year.'},
+  {icon:'🔧',en:'breakdown',th:'การพังทลาย / หยุดทำงาน',ex:'Her car had a breakdown on the highway.'},
+];
+
+// ── ADVICE DATA ──────────────────────────────
+const adviceData=[
+  {icon:'💬',en:'You should ...',th:'คุณควร...',str:'mild'},
+  {icon:'🚫',en:"You shouldn't ...",th:'คุณไม่ควร...',str:'mild'},
+  {icon:'🙋',en:"Why don't you ...?",th:'ทำไมไม่ลอง...ดูล่ะ?',str:'mild'},
+  {icon:'🤔',en:'How about ...?',th:'ลอง...ดูไหม?',str:'mild'},
+  {icon:'🔬',en:'Have you tried ...?',th:'ลองทำ...แล้วยัง?',str:'gentle'},
+  {icon:'✨',en:'It might help to ...',th:'อาจจะช่วยได้ถ้า...',str:'gentle'},
+  {icon:'🎯',en:'You might want to ...',th:'คุณอาจลองพิจารณา...',str:'gentle'},
+  {icon:'📌',en:'I think you need to ...',th:'ฉันคิดว่าคุณต้อง...',str:'gentle'},
+  {icon:'📣',en:'I strongly suggest ...',th:'ฉันแนะนำอย่างยิ่งว่า...',str:'strong'},
+  {icon:'‼️',en:'You really should ...',th:'คุณควร(อย่างยิ่ง)ที่จะ...',str:'strong'},
+  {icon:'🪞',en:'If I were you, I would ...',th:'ถ้าฉันเป็นคุณ ฉันจะ...',str:'strong'},
+  {icon:'🏆',en:'The best thing to do is ...',th:'สิ่งที่ดีที่สุดคือ...',str:'strong'},
+  {icon:'📋',en:'Make sure you ...',th:'อย่าลืม... / ต้องแน่ใจว่า...',str:'strong'},
+  {icon:'⛔',en:"Whatever you do, don't ...",th:'ไม่ว่าจะเกิดอะไรขึ้น อย่า...',str:'vstrong'},
+];
+const strLabel={mild:'🟡 Mild',gentle:'🟢 Gentle',strong:'🔵 Strong',vstrong:'🔴 Very Strong'};
+const strClass={mild:'str-mild',gentle:'str-gentle',strong:'str-strong',vstrong:'str-vstrong'};
+
+function buildVocabGrid(gridId, data, showUsage=false, showEx=false, showStr=false){
+  const grid=document.getElementById(gridId);
+  grid.innerHTML='';
+  data.forEach(item=>{
+    const card=document.createElement('div');
+    card.className='vc-card';
+    let extra='';
+    if(showUsage) extra+=`<div class="vc-usage">${item.usage}</div>`;
+    if(showEx) extra+=`<div class="vc-ex">${item.ex}</div>`;
+    if(showStr) extra+=`<span class="str-badge ${strClass[item.str]}">${strLabel[item.str]}</span>`;
+    card.innerHTML=`<div class="vc-top">
+      <span class="vc-icon">${item.icon}</span>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="vc-en">${item.en}</span>
+        </div>
+        <div class="vc-th-wrap" onclick="this.closest('.vc-card').classList.toggle('revealed')">
+          <span class="vc-th-dot"></span>
+          <span class="vc-th-text">${item.th}</span>
+        </div>
+      </div>
+    </div>${extra}`;
+    grid.appendChild(card);
+  });
+}
+
+// ── SENTENCE BUILDER DATA ────────────────────
+const sbData=[
+  {
+    th:'เธอรู้สึกวิตกกังวลก่อนการสอบ',
+    words:['felt','She','the','before','anxious','exam.'],
+    answer:'She felt anxious before the exam.',
+    exp:'✅ She felt anxious before the exam. — Feeling adjective ตามหลัง "felt"'
+  },
+  {
+    th:'ในความเห็นของฉัน เทคโนโลยีช่วยทำให้ชีวิตง่ายขึ้น',
+    words:['life','In','technology','easier.','my','makes','opinion,'],
+    answer:'In my opinion, technology makes life easier.',
+    exp:'✅ In my opinion, technology makes life easier. — ใช้ "In my opinion," (มีลูกน้ำ) นำหน้าเสมอ'
+  },
+  {
+    th:'เขาอยู่ภายใต้ความกดดันมากในที่ทำงาน',
+    words:['work.','under','He','a','was','lot','of','pressure','at'],
+    answer:'He was under a lot of pressure at work.',
+    exp:'✅ He was under a lot of pressure at work. — "under pressure" เป็น fixed expression'
+  },
+  {
+    th:'ถ้าฉันเป็นคุณ ฉันจะพูดคุยกับเขาก่อน',
+    words:['would','I','you,','talk','were','to','him','first.','If','I'],
+    answer:'If I were you, I would talk to him first.',
+    exp:'✅ If I were you, I would talk to him first. — "If I were you, I would..." ใช้ were เสมอ (ไม่ใช่ was)'
+  },
+  {
+    th:'เธอรู้สึกภูมิใจกับผลสำเร็จของลูก',
+    words:['proud','was','achievement.','of','her','She',"child's"],
+    answer:"She was proud of her child's achievement.",
+    exp:"✅ She was proud of her child's achievement. — \"proud of\" เป็น collocation คู่กันเสมอ"
+  },
+  {
+    th:"ฉันไม่แน่ใจว่าฉันเห็นด้วย คุณช่วยอธิบายเพิ่มได้ไหม?",
+    words:["I'm",'not','sure','I','agree.','Could','you','explain','more?'],
+    answer:"I'm not sure I agree. Could you explain more?",
+    exp:"✅ I'm not sure I agree. Could you explain more? — 2 ประโยค: ปฏิเสธอย่างนุ่มนวล + ขอคำอธิบายเพิ่ม"
+  },
+];
+let sbAnswered=0;
+
+function initSb(){
+  sbAnswered=0;
+  document.getElementById('sb-score').className='score-box';
+  document.getElementById('sb-prog').style.width='0%';
+  document.getElementById('sb-label').textContent='ทำแล้ว 0/6';
+  const c=document.getElementById('sb-container');
+  c.innerHTML='';
+  sbData.forEach((item,i)=>{
+    const shuffled=[...item.words].sort(()=>Math.random()-.5);
+    const div=document.createElement('div');
+    div.className='sb-item';
+
+    const qDiv=document.createElement('div');qDiv.className='sb-q';qDiv.textContent=`ข้อ ${i+1} / 6`;
+    const thDiv=document.createElement('div');thDiv.className='sb-th';thDiv.textContent=`🇹🇭 ${item.th}`;
+    const zone=document.createElement('div');zone.className='sb-drop-zone';zone.id=`sb-zone-${i}`;
+    const ph=document.createElement('span');ph.className='sb-placeholder';ph.textContent='คลิกคำเพื่อเรียงประโยค...';
+    zone.appendChild(ph);
+    const wordsDiv=document.createElement('div');wordsDiv.className='sb-words';wordsDiv.id=`sb-words-${i}`;
+    const fbDiv=document.createElement('div');fbDiv.className='sb-fb';fbDiv.id=`sb-fb-${i}`;
+
+    shuffled.forEach(w=>{
+      const btn=document.createElement('button');
+      btn.className='sb-word';
+      btn.textContent=w;
+      btn.addEventListener('click',()=>addWord(w,i,btn,zone));
+      wordsDiv.appendChild(btn);
+    });
+
+    div.appendChild(qDiv);
+    div.appendChild(thDiv);
+    div.appendChild(zone);
+    div.appendChild(wordsDiv);
+    div.appendChild(fbDiv);
+    c.appendChild(div);
+  });
+}
+
+function addWord(word,i,btn,zone){
+  if(btn.disabled)return;
+  btn.disabled=true; btn.style.opacity='.3';
+  const placeholder=zone.querySelector('.sb-placeholder');
+  if(placeholder)placeholder.remove();
+  const span=document.createElement('span');
+  span.className='sb-placed-word';
+  span.textContent=word;
+  span.addEventListener('click',()=>{
+    btn.disabled=false; btn.style.opacity='1';
+    span.remove();
+    if(!zone.children.length){
+      const ph=document.createElement('span');
+      ph.className='sb-placeholder';ph.textContent='คลิกคำเพื่อเรียงประโยค...';
+      zone.appendChild(ph);
+    }
+  });
+  zone.appendChild(span);
+}
+
+function checkAllSb(){
+  let score=0;
+  const normalize=s=>s.toLowerCase().replace(/[',?!.]/g,'').replace(/\s+/g,' ').trim();
+  sbData.forEach((item,i)=>{
+    const zone=document.getElementById(`sb-zone-${i}`);
+    const fb=document.getElementById(`sb-fb-${i}`);
+    const placed=[...zone.querySelectorAll('.sb-placed-word')].map(s=>s.textContent).join(' ');
+    fb.classList.add('show');
+    if(normalize(placed)===normalize(item.answer)){
+      fb.className='sb-fb show correct'; fb.innerHTML=item.exp; score++;
+    } else {
+      fb.className='sb-fb show wrong'; fb.innerHTML=`✘ เฉลย: <strong>${item.answer}</strong><br>${item.exp}`;
+    }
+  });
+  sbAnswered=6;
+  document.getElementById('sb-prog').style.width='100%';
+  document.getElementById('sb-label').textContent='ทำแล้ว 6/6';
+  const sb=document.getElementById('sb-score');
+  const pct=Math.round(score/6*100);
+  sb.querySelector('#sb-score-num').textContent=`${score}/6`;
+  let cls,msg,sub;
+  if(pct===100){cls='s-great';msg='🌟 ยอดเยี่ยม! ถูกทุกข้อเลยค่ะ!';sub='คุณเรียงประโยคได้ถูกต้องครบทุกข้อ สุดยอดมากค่ะ!';}
+  else if(pct>=70){cls='s-good';msg='👍 ทำได้ดีมากค่ะ!';sub='เกือบครบแล้ว ลองทบทวนข้อที่ผิดแล้วลองใหม่นะคะ';}
+  else if(pct>=50){cls='s-ok';msg='📚 พอใช้ได้ค่ะ';sub='ลองทบทวน vocab และ expressions อีกครั้งนะคะ';}
+  else{cls='s-try';msg='🔄 ลองใหม่อีกครั้งนะคะ';sub='ทบทวน Section 3–5 แล้วกลับมาลองใหม่ค่ะ';}
+  sb.className=`score-box show ${cls}`;
+  sb.querySelector('#sb-score-msg').textContent=msg;
+  sb.querySelector('#sb-score-sub').textContent=sub;
+  sb.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function resetSb(){initSb();}
+
+// ── PROBLEM-SOLUTION DATA ────────────────────
+const psData=[
+  {prob:"I feel so tired. I've been working too much.",adv:"Why don't you take a day off and rest?",id:'ps1'},
+  {prob:"I'm really nervous about my test tomorrow.",adv:"Have you tried practising the key points again?",id:'ps2'},
+  {prob:"Two of my friends are not talking to each other.",adv:"The best thing to do is talk to both of them calmly.",id:'ps3'},
+  {prob:"I keep making the same mistake in my writing.",adv:"You might want to ask your teacher for feedback.",id:'ps4'},
+  {prob:"I feel lonely. I don't know anyone here.",adv:"I strongly suggest joining a club or group activity.",id:'ps5'},
+  {prob:"My friend misunderstood what I said.",adv:"If I were you, I would explain clearly and say sorry.",id:'ps6'},
+  {prob:"I have too much homework and don't know where to start.",adv:"It might help to make a list and do the most important one first.",id:'ps7'},
+  {prob:"I lost all my photos because my phone broke.",adv:"Whatever you do, don't forget to back up next time!",id:'ps8'},
+];
+let psSelected=null, psCount=0;
+
+function initPs(){
+  psSelected=null; psCount=0;
+  document.getElementById('ps-score').className='score-box';
+  document.getElementById('ps-prog').style.width='0%';
+  document.getElementById('ps-label').textContent='จับคู่แล้ว 0/8';
+  const lc=document.getElementById('ps-left-col');
+  const rc=document.getElementById('ps-right-col');
+  lc.innerHTML=''; rc.innerHTML='';
+  const shuffled=[...psData].sort(()=>Math.random()-.5);
+  psData.forEach(item=>{
+    const lp=document.createElement('div');
+    lp.className='ps-pill'; lp.textContent=item.prob; lp.dataset.id=item.id;
+    lp.onclick=()=>selectPsLeft(lp); lc.appendChild(lp);
+  });
+  shuffled.forEach(item=>{
+    const rp=document.createElement('div');
+    rp.className='ps-pill'; rp.textContent=item.adv; rp.dataset.id=item.id;
+    rp.onclick=()=>selectPsRight(rp); rc.appendChild(rp);
+  });
+}
+function selectPsLeft(el){
+  if(el.classList.contains('matched'))return;
+  document.querySelectorAll('#ps-left-col .ps-pill').forEach(p=>p.classList.remove('selected'));
+  el.classList.add('selected'); psSelected=el;
+}
+function selectPsRight(el){
+  if(!psSelected||el.classList.contains('matched'))return;
+  if(el.dataset.id===psSelected.dataset.id){
+    el.classList.add('matched'); psSelected.classList.add('matched');
+    psSelected.classList.remove('selected'); psSelected=null;
+    psCount++;
+    const pct=psCount/8*100;
+    document.getElementById('ps-prog').style.width=pct+'%';
+    document.getElementById('ps-label').textContent=`จับคู่แล้ว ${psCount}/8`;
+    if(psCount===8){
+      document.getElementById('ps-score').classList.add('show','s-great');
+      document.getElementById('ps-score').scrollIntoView({behavior:'smooth',block:'center'});
+    }
+  } else {
+    el.classList.add('wrong-flash');
+    setTimeout(()=>el.classList.remove('wrong-flash'),600);
+    psSelected.classList.remove('selected'); psSelected=null;
+  }
+}
+function resetPs(){initPs();}
+
+// ── MCQ DATA ─────────────────────────────────
+const mcqData=[
+  {q:'1. "I\'ve been working all day and I can barely keep my eyes open." — How does this person feel?',
+   opts:['bored','exhausted','nervous','jealous'],ans:1,
+   exp:'✅ exhausted — เหนื่อยล้ามากจนแทบลืมตาไม่ขึ้น | bored = เบื่อ | nervous = ประหม่า'},
+  {q:'2. She passed her exam! Her parents are _______ of her.',
+   opts:['proud','jealous','upset','lonely'],ans:0,
+   exp:'✅ proud — ภูมิใจกับความสำเร็จของลูก | "proud of" เป็น collocation คู่กันเสมอ'},
+  {q:'3. "I\'m not sure I agree with that idea." — What does this expression do?',
+   opts:['Strongly agrees','Disagrees politely','Asks for permission','Makes a request'],ans:1,
+   exp:'✅ Disagrees politely — "I\'m not sure I agree" = ไม่เห็นด้วยอย่างนุ่มนวล ไม่พูดตรงๆ ว่า No'},
+  {q:'4. Which word describes a serious disagreement between two people or groups that is hard to resolve?',
+   opts:['breakdown','shortage','conflict','delay'],ans:2,
+   exp:'✅ conflict — ความขัดแย้งระหว่างบุคคลหรือกลุ่มที่แก้ไขได้ยาก | breakdown = พัง | shortage = ขาดแคลน | delay = ล่าช้า'},
+  {q:'5. "If I were you, I would speak to the manager." — This is an example of:',
+   opts:['Mild advice','Very formal advice','Strong advice','Permission'],ans:2,
+   exp:'✅ Strong advice — "If I were you, I would..." อยู่ในระดับ Strong เน้นว่าสิ่งนั้นสำคัญมาก'},
+  {q:'6. He felt _______ when he realised he had been speaking to the wrong person.',
+   opts:['proud','hopeful','embarrassed','relieved'],ans:2,
+   exp:'✅ embarrassed — อายเมื่อรู้ว่าคุยผิดคน | proud = ภูมิใจ | hopeful = มีความหวัง'},
+  {q:'7. "There is a _______ of clean water in some regions." Which word fits best?',
+   opts:['loss','shortage','damage','crisis'],ans:1,
+   exp:'✅ shortage — การขาดแคลน, ไม่เพียงพอ | "shortage of" คู่กับสิ่งที่ขาด | loss = การสูญเสีย | damage = ความเสียหาย'},
+  {q:'8. Which expression is the MOST formal way to share an opinion?',
+   opts:['I think...','I totally agree!','As far as I\'m concerned,...','It depends.'],ans:2,
+   exp:"✅ As far as I'm concerned — ค่อนข้าง formal เหมาะกับการเขียนหรือการประชุม | I think = casual ทั่วไป"},
+  {q:'9. "The project failed because of a _______ between the two teams about deadlines."',
+   opts:['pressure','misunderstanding','shortage','delay'],ans:1,
+   exp:'✅ misunderstanding — ความเข้าใจผิดเรื่องเดดไลน์ทำให้โปรเจกต์ล้มเหลว | pressure = ความกดดัน'},
+  {q:'10. She felt _______ after she got a job offer — all her hard work had paid off!',
+   opts:['miserable','frustrated','overwhelmed','relieved'],ans:3,
+   exp:'✅ relieved — โล่งใจที่ความพยายามได้รับผล | miserable = ทุกข์ใจมาก | frustrated = หงุดหงิด'},
+  {q:'11. "Whatever you do, don\'t leave your passport in the hotel room." — What type of advice is this?',
+   opts:['Mild suggestion','Gentle recommendation','Strong warning','Casual tip'],ans:2,
+   exp:'✅ Strong warning — "Whatever you do, don\'t..." เป็นระดับ Very Strong ใช้เตือนอย่างจริงจัง'},
+  {q:'12. He was _______ by all the new information — he didn\'t know where to start.',
+   opts:['cheerful','overwhelmed','hopeful','confident'],ans:1,
+   exp:'✅ overwhelmed — รู้สึกรับมือไม่ไหวกับข้อมูลมากเกินไป | cheerful = ร่าเริง | confident = มั่นใจ'},
+];
+let mcqAnswered=0;
+
+function initMcq(){
+  mcqAnswered=0;
+  const c=document.getElementById('mcq-container');
+  c.innerHTML='';
+  document.getElementById('mcq-score').className='score-box';
+  document.getElementById('mcq-prog').style.width='0%';
+  document.getElementById('mcq-label').textContent='ตอบแล้ว 0/12';
+  const letters=['a','b','c','d'];
+  mcqData.forEach((item,i)=>{
+    const div=document.createElement('div');
+    div.className='mcq-item';
+    div.innerHTML=`<div class="mcq-q">${item.q}</div>
+      <div class="mcq-opts">${item.opts.map((opt,j)=>`
+        <div class="mcq-opt" id="mcq-opt-${i}-${j}" onclick="checkMcq(${i},${j})">
+          <span class="opt-letter">${letters[j]}</span><span>${opt}</span>
+        </div>`).join('')}</div>
+      <div class="mcq-exp" id="mcq-exp-${i}"></div>`;
+    c.appendChild(div);
+  });
+}
+function checkMcq(qi,oi){
+  const item=mcqData[qi];
+  const opts=document.querySelectorAll(`[id^="mcq-opt-${qi}-"]`);
+  const exp=document.getElementById(`mcq-exp-${qi}`);
+  if([...opts].some(o=>o.classList.contains('correct')||o.classList.contains('wrong')))return;
+  opts.forEach((opt,j)=>{
+    opt.classList.add('disabled');
+    if(j===item.ans)opt.classList.add('correct');
+    else if(j===oi&&oi!==item.ans)opt.classList.add('wrong');
+  });
+  exp.classList.add('show',oi===item.ans?'correct':'wrong');
+  exp.innerHTML=item.exp;
+  mcqAnswered++;
+  document.getElementById('mcq-prog').style.width=(mcqAnswered/12*100)+'%';
+  document.getElementById('mcq-label').textContent=`ตอบแล้ว ${mcqAnswered}/12`;
+  if(mcqAnswered===12)setTimeout(showMcqScore,400);
+}
+function showMcqScore(){
+  let score=0;
+  mcqData.forEach((_,i)=>{
+    const co=document.getElementById(`mcq-opt-${i}-${mcqData[i].ans}`);
+    if(co&&co.classList.contains('correct')){
+      if(![...document.querySelectorAll(`[id^="mcq-opt-${i}-"]`)].some(o=>o.classList.contains('wrong')))score++;
+    }
+  });
+  const sb=document.getElementById('mcq-score');
+  const pct=Math.round(score/12*100);
+  sb.querySelector('#mcq-score-num').textContent=`${score}/12`;
+  let cls,msg,sub;
+  if(pct===100){cls='s-great';msg='🌟 เพอร์เฟกต์! ถูกทุกข้อเลยค่ะ!';sub='คุณจำ vocab ทุก Set ได้อย่างสมบูรณ์แบบ ยอดเยี่ยมมากค่ะ!';}
+  else if(pct>=80){cls='s-good';msg='👏 ทำได้ดีมากค่ะ!';sub='เกือบสมบูรณ์แล้ว ลองทบทวนข้อที่ผิดนะคะ';}
+  else if(pct>=60){cls='s-good';msg='👍 ดีค่ะ!';sub='ผ่านครึ่งแล้ว ลองทบทวน Flashcards แล้วลองใหม่นะคะ';}
+  else if(pct>=40){cls='s-ok';msg='📚 พอใช้ได้ค่ะ';sub='ลองทบทวน Flashcards และ Section 3–5 ก่อนนะคะ';}
+  else{cls='s-try';msg='🔄 ลองใหม่อีกครั้งนะคะ';sub='อย่าท้อ! ทบทวน vocab แล้วกลับมาลองใหม่ค่ะ';}
+  sb.className=`score-box show ${cls}`;
+  sb.querySelector('#mcq-score-msg').textContent=msg;
+  sb.querySelector('#mcq-score-sub').textContent=sub;
+  sb.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ── INIT ALL ──────────────────────────────────
+window.onload=()=>{
+  updateCard();
+  buildVocabGrid('opinions-grid', opinionsData, true);
+  buildVocabGrid('problems-grid', problemsData, false, true);
+  buildVocabGrid('advice-grid', adviceData, false, false, true);
+  initSb();
+  initPs();
+  initMcq();
+};
+</script>
+</body>
+</html>
